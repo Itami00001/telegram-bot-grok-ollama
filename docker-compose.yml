@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  bot:
+    build: .
+    container_name: telegram-crypto-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./cache.json:/app/cache.json
